@@ -12,7 +12,7 @@ from .models import Post, Comment
 from group.models import Group
 
 
-class PostListView(LoginRequiredMixin, ListView):
+class PostListView(ListView):
   template_name = "post/post_list.html"
   context_object_name = "posts"
   model = Post
@@ -22,7 +22,7 @@ class PostListView(LoginRequiredMixin, ListView):
   #   return Post.objects.filter(user=self.request.user)
 
 
-class PostDetailView(LoginRequiredMixin, DeleteView):
+class PostDetailView(DeleteView):
   template_name = "post/post_detail.html"
   model = Post
 

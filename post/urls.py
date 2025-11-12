@@ -1,6 +1,11 @@
 from django.urls import path
 
-from .views import *
+from .views import (
+  PostListView, PostCreateView,
+  PostDetailView, PostUpdateView,
+  PostDeleteView, like_post,
+  comment_create, comment_delete,
+)
 
 
 app_name = "post"

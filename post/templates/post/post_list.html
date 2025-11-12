@@ -53,20 +53,31 @@
 
       <div class="card-footer bg-white border-top">
         <div class="d-flex justify-content-around">
-          <form action="{% url 'post:like_post' pk=post.id %}" method="post" class="d-inline">
-            {% csrf_token %}
-            <button type="submit"
-              class="
-                btn btn-sm
-                {% if post|user_liked_post:request.user %}
-                  btn-success
-                {% else %}
-                  btn-outline-success
-                {% endif %}">
+          {% if user.is_authenticated %}
+            <form action="{% url 'post:like_post' pk=post.id %}" method="post" class="d-inline">
+              {% csrf_token %}
+              <button type="submit"
+                class="
+                  btn btn-sm
+                  {% if post|user_liked_post:request.user %}
+                    btn-success
+                  {% else %}
+                    btn-outline-success
+                  {% endif %}">
 
-              👍 {{ post.num_likes }} Like{{ post.num_likes|pluralize }}
-            </button>
-          </form>
+                👍 {{ post.num_likes }} Like{{ post.num_likes|pluralize }}
+              </button>
+            </form>
+          {% else %}
+            <form action="{% url 'post:like_post' pk=post.id %}" method="post" class="d-inline">
+              {% csrf_token %}
+              <button type="submit"
+                class="
+                  btn btn-sm btn-outline-success">
+                👍 {{ post.num_likes }} Like{{ post.num_likes|pluralize }}
+              </button>
+            </form>
+          {% endif %}
 
           <a href="{% url 'post:post_detail' pk=post.id %}" class="btn btn-sm btn-outline-secondary">
             💬 Comment

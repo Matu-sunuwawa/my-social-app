@@ -44,20 +44,31 @@
       {% endif %}
 
       <div class="d-flex justify-content-around mt-3">
-        <form action="{% url 'post:like_post' pk=object.id %}" method="post" class="d-inline">
-          {% csrf_token %}
-          <button type="submit"
-            class="
-              btn btn-sm
-              {% if object|user_liked_post:request.user %}
-                btn-success
-              {% else %}
-                btn-outline-success
-              {% endif %}">
+        {% if user.is_authenticated %}
+          <form action="{% url 'post:like_post' pk=object.id %}" method="post" class="d-inline">
+            {% csrf_token %}
+            <button type="submit"
+              class="
+                btn btn-sm
+                {% if object|user_liked_post:request.user %}
+                  btn-success
+                {% else %}
+                  btn-outline-success
+                {% endif %}">
 
-            👍 {{ object.num_likes }} Like{{ object.num_likes|pluralize }}
-          </button>
-        </form>
+              👍 {{ object.num_likes }} Like{{ object.num_likes|pluralize }}
+            </button>
+          </form>
+        {% else %}
+          <form action="{% url 'post:like_post' pk=object.id %}" method="post" class="d-inline">
+            {% csrf_token %}
+            <button type="submit"
+              class="
+                btn btn-sm btn-outline-success">
+              👍 {{ object.num_likes }} Like{{ object.num_likes|pluralize }}
+            </button>
+          </form>
+        {% endif %}
       </div>
 
     </div>
